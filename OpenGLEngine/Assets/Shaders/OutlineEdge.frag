@@ -3,6 +3,7 @@
 in vec2 fragUv;
 
 uniform sampler2D mask;
+uniform sampler2D sceneDepth;
 uniform vec3 outlineColor;
 uniform int radius;
 
@@ -11,19 +12,23 @@ out vec4 outColor;
 void main()
 {
     vec2 texel = 1.0 / vec2(textureSize(mask, 0));
-    if (texture(mask, fragUv).r > 0.5)
+    if (texture(mask, fragUv).r > 0.0)
         discard;
-    float near = 0.0;
+    float nearest = 2.0;
     for (int x = -radius; x <= radius; x++)
     {
         for (int y = -radius; y <= radius; y++)
         {
             if (x * x + y * y > radius * radius + 1)
                 continue;
-            near = max(near, texture(mask, fragUv + vec2(x, y) * texel).r);
+            float depth = texture(mask, fragUv + vec2(x, y) * texel).r;
+            if (depth > 0.0)
+                nearest = min(nearest, depth);
         }
     }
-    if (near < 0.5)
+    if (nearest > 1.5)
+        discard;
+    if (texture(sceneDepth, fragUv).r < nearest - 0.00004)
         discard;
     outColor = vec4(outlineColor, 1.0);
 }

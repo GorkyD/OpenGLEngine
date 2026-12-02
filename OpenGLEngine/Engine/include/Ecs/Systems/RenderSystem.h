@@ -457,7 +457,7 @@ public:
                 maskHeight = sceneHeight;
                 glGenTextures(1, &maskTexture);
                 glBindTexture(GL_TEXTURE_2D, maskTexture);
-                glTexImage2D(GL_TEXTURE_2D, 0, GL_R8, maskWidth, maskHeight, 0, GL_RED, GL_UNSIGNED_BYTE, nullptr);
+                glTexImage2D(GL_TEXTURE_2D, 0, GL_R32F, maskWidth, maskHeight, 0, GL_RED, GL_FLOAT, nullptr);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
@@ -509,6 +509,10 @@ public:
             glActiveTexture(GL_TEXTURE0);
             glBindTexture(GL_TEXTURE_2D, maskTexture);
             glUniform1i(outlineEdgeShader->GetUniformLocation("mask"), 0);
+            glActiveTexture(GL_TEXTURE1);
+            glBindTexture(GL_TEXTURE_2D, sceneDepthTexture);
+            glUniform1i(outlineEdgeShader->GetUniformLocation("sceneDepth"), 1);
+            glActiveTexture(GL_TEXTURE0);
             glUniform3f(outlineEdgeShader->GetUniformLocation("outlineColor"), color[0], color[1], color[2]);
             glUniform1i(outlineEdgeShader->GetUniformLocation("radius"), (std::max)(1, sceneHeight / 540));
             glBindVertexArray(emptyVao);

@@ -22,5 +22,5 @@ void main()
         if (gl_FragCoord.z > texture(sceneDepth, uv).r + 0.00004)
             discard;
     }
-    outColor = vec4(outlineColor, 1.0);
+    outColor = maskPass != 0 ? vec4(gl_FragCoord.z, 0.0, 0.0, 1.0) : vec4(outlineColor, 1.0);
 }
