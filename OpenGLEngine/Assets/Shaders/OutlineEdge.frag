@@ -15,6 +15,7 @@ void main()
     if (texture(mask, fragUv).r > 0.0)
         discard;
     float nearest = 2.0;
+    bool plain = false;
     for (int x = -radius; x <= radius; x++)
     {
         for (int y = -radius; y <= radius; y++)
@@ -22,9 +23,16 @@ void main()
             if (x * x + y * y > radius * radius + 1)
                 continue;
             float depth = texture(mask, fragUv + vec2(x, y) * texel).r;
-            if (depth > 0.0)
+            if (depth > 2.5)
+                plain = true;
+            else if (depth > 0.0)
                 nearest = min(nearest, depth);
         }
+    }
+    if (plain)
+    {
+        outColor = vec4(outlineColor, 1.0);
+        return;
     }
     if (nearest > 1.5)
         discard;

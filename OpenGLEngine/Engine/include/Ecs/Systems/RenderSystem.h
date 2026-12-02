@@ -493,6 +493,7 @@ public:
                 glUniform3f(outlineShader->GetUniformLocation("outlineColor"), 1.0f, 1.0f, 1.0f);
                 glUniform1i(outlineShader->GetUniformLocation("useSceneDepth"), 1);
                 glUniform1i(outlineShader->GetUniformLocation("maskPass"), 1);
+                glUniform1i(outlineShader->GetUniformLocation("hiddenBehind"), outlineComponent.hiddenBehind ? 1 : 0);
                 glActiveTexture(GL_TEXTURE0);
                 glBindTexture(GL_TEXTURE_2D, sceneDepthTexture);
                 glUniform1i(outlineShader->GetUniformLocation("sceneDepth"), 0);

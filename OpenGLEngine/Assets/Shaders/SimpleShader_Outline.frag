@@ -5,6 +5,7 @@ uniform int useSceneDepth;
 uniform sampler2D sceneDepth;
 uniform vec2 screenSize;
 uniform int maskPass;
+uniform int hiddenBehind;
 
 in vec3 hullNormal;
 in vec3 hullPosition;
@@ -22,5 +23,5 @@ void main()
         if (gl_FragCoord.z > texture(sceneDepth, uv).r + 0.00004)
             discard;
     }
-    outColor = maskPass != 0 ? vec4(gl_FragCoord.z, 0.0, 0.0, 1.0) : vec4(outlineColor, 1.0);
+    outColor = maskPass != 0 ? vec4(hiddenBehind != 0 ? gl_FragCoord.z : 3.0, 0.0, 0.0, 1.0) : vec4(outlineColor, 1.0);
 }
